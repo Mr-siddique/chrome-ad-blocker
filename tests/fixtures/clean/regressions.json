@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "source": "Human-captured field regressions (progress/FIELD-LOG.md). Entries are confirmed only where the symptom was captured on a real site; the fixture DOM itself is a hand-modeled reproduction."
+  },
+  "items": [
+    {
+      "id": "reg-linkedin-feed-2026-11-02",
+      "confirmed": true,
+      "capture": "FIELD-LOG.md 2026-11-02 LinkedIn feed scroll, build 4ebc3f7: feed shows 'retry'; console NotFoundError removeChild (node is not a child of this node)",
+      "fixture": "general-dom/linkedin-feed-2026-11-02.html",
+      "expect": "no element hidden, tree unchanged, framework removeChild does not throw"
+    }
+  ]
+}

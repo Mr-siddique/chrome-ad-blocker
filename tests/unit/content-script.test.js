@@ -35,6 +35,15 @@ describe('detectPlatform', () => {
 });
 
 describe('content script start', () => {
+  it('ignores class-only matches on linkedin.com (safety net) but keeps URL rules', async () => {
+    document.body.innerHTML = '<div class="ad-slot"></div><iframe src="https://ads.doubleclick.net/x"></iframe>';
+    const { start } = loadContentScript();
+    const observer = await start({ location: { hostname: 'www.linkedin.com', pathname: '/feed' } }, document);
+    expect(document.querySelector('.ad-slot[data-sab-hidden]')).toBeNull();
+    expect(document.querySelector('iframe[data-sab-hidden]')).not.toBeNull();
+    observer.disconnect();
+  });
+
   it('uses general banner rules on non-streaming pages', async () => {
     document.body.innerHTML = '<article>text</article><div class="ad-slot"></div>';
     const { start } = loadContentScript();

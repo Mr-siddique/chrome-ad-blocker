@@ -1,7 +1,10 @@
+import { getBannerContext } from '../../src/content/banner-ads.js';
 import { PLATFORMS } from '../../src/content/platform-detect.js';
 import {
   classify,
   describeElement,
+  ensureHideStyle,
+  HIDDEN_ATTR,
   findAdElements,
   isProtected,
   observeAds,
@@ -133,6 +136,125 @@ describe('observeAds', () => {
     body.append('text', document.createElement('p'));
     await Promise.resolve();
     expect(onRemoved).not.toHaveBeenCalled();
+    observer.disconnect();
+  });
+});
+
+describe('non-destructive hiding (framework safety)', () => {
+  const general = getBannerContext();
+
+  it('never changes the tree: parent and position are kept and removeChild by a framework works', () => {
+    const body = mount('<ul id="feed"><li>a</li><li class="ad-slot">ad</li><li>c</li></ul>');
+    const parent = body.firstChild;
+    const child = parent.children[1];
+    const before = parent.innerHTML.replace(' data-sab-hidden="1"', '');
+    const hidden = hideAdElements(body, general);
+    expect(hidden).toHaveLength(1);
+    expect(child.parentNode).toBe(parent);
+    expect(Array.from(parent.children).indexOf(child)).toBe(1);
+    expect(parent.innerHTML.replace(' data-sab-hidden="1"', '')).toBe(before);
+    expect(() => parent.removeChild(child)).not.toThrow();
+    expect(child.parentNode).toBeNull();
+  });
+
+  it('is idempotent and does not re-count hidden elements', () => {
+    const body = mount('<div class="ad-slot"></div>');
+    expect(hideAdElements(body, general)).toHaveLength(1);
+    expect(hideAdElements(body, general)).toEqual([]);
+    expect(findAdElements(body, general)).toEqual([]);
+  });
+
+  it('injects one hide rule only', () => {
+    mount('<div class="ad-slot"></div>');
+    hideAdElements(document.body, general);
+    hideAdElements(document.body, general);
+    const styled = document.querySelectorAll('style[data-sab-style]').length + (document.adoptedStyleSheets || []).length;
+    expect(styled).toBeGreaterThanOrEqual(1);
+    expect(styled).toBeLessThanOrEqual(1 + 0);
+  });
+
+  it('falls back to a style element when adoptedStyleSheets is unavailable', () => {
+    const doc = document.implementation.createHTMLDocument('x');
+    doc.body.innerHTML = '<div class="ad-slot"></div>';
+    hideAdElements(doc.body, general);
+    expect(doc.querySelectorAll('style[data-sab-style]')).toHaveLength(1);
+    expect(doc.querySelector('.ad-slot').hasAttribute(HIDDEN_ATTR)).toBe(true);
+  });
+
+  it('uses adoptedStyleSheets when the document supports it', () => {
+    const doc = document.implementation.createHTMLDocument('y');
+    const replaceSync = jest.fn();
+    global.CSSStyleSheet = function CSSStyleSheet() { this.replaceSync = replaceSync; };
+    doc.adoptedStyleSheets = [];
+    try {
+      ensureHideStyle(doc);
+      expect(doc.adoptedStyleSheets).toHaveLength(1);
+      expect(replaceSync).toHaveBeenCalledWith(expect.stringContaining('display:none!important'));
+      expect(doc.querySelector('style[data-sab-style]')).toBeNull();
+    } finally {
+      delete global.CSSStyleSheet;
+    }
+  });
+
+  it('LinkedIn-style feed: a large ad-* container is left alone, a small ad unit is hidden', () => {
+    const items = Array.from({ length: 12 }, (_, i) => `<li><article><h2>p${i}</h2><a href="/p${i}">o</a></article></li>`).join('');
+    const body = mount(
+      `<div class="ad-banner-container"><span class="ad-free-badge">Premium</span><ul>${items}</ul></div>` +
+        '<div class="ad-slot"><a href="https://x.example/c">c</a></div>'
+    );
+    const result = hideAdElements(body, general);
+    expect(result).toHaveLength(1);
+    expect(body.children[0].hasAttribute(HIDDEN_ATTR)).toBe(false);
+    expect(body.children[1].hasAttribute(HIDDEN_ATTR)).toBe(true);
+  });
+
+  it('keeps a container with several focusable elements and a viewport-wide tall one', () => {
+    const body = mount(
+      '<div class="ad-wrap"><a href="/1">1</a><a href="/2">2</a><button>3</button><input></div><div class="ad-hero"></div>'
+    );
+    window.innerWidth = 1000;
+    Object.defineProperty(body.children[1], 'getBoundingClientRect', {
+      value: () => ({ width: 900, height: 600 }),
+    });
+    expect(hideAdElements(body, general)).toEqual([]);
+  });
+
+  it('still matches class-only on streaming contexts regardless of size', () => {
+    const body = mount('<div class="ad-overlay"><a href="/1">1</a><a href="/2">2</a><a href="/3">3</a><a href="/4">4</a></div>');
+    expect(hideAdElements(body, PLATFORMS['prime-video'])).toHaveLength(1);
+  });
+
+  it('LinkedIn fixture (confirmed 2026-11-02 capture regression) is left untouched', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const clean = path.resolve(__dirname, '../fixtures/clean');
+    const entry = JSON.parse(fs.readFileSync(path.join(clean, 'regressions.json'), 'utf8')).items[0];
+    expect(entry.confirmed).toBe(true);
+    expect(entry.capture).toContain('2026-11-02');
+    const html = fs.readFileSync(path.join(clean, entry.fixture), 'utf8');
+    document.body.innerHTML = new DOMParser().parseFromString(html, 'text/html').body.innerHTML;
+    const before = document.body.innerHTML;
+    expect(hideAdElements(document.body, general)).toEqual([]);
+    expect(document.body.innerHTML).toBe(before);
+  });
+
+  it('observer does not loop on its own hiding and does not throw', async () => {
+    const body = mount('<ul id="f"><li class="ad-slot"></li></ul>');
+    const onHidden = jest.fn();
+    const observer = observeAds(body, general, onHidden);
+    expect(onHidden).toHaveBeenCalledTimes(1);
+    const records = [];
+    const spy = new MutationObserver((m) => records.push(...m));
+    spy.observe(body, { attributes: true, subtree: true, childList: true });
+    body.firstChild.insertAdjacentHTML('beforeend', '<li class="ad-slot" id="second"></li>');
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(onHidden).toHaveBeenCalledTimes(2);
+    // only our one marker write and the page's one insertion; no cascade
+    expect(records.length).toBeLessThanOrEqual(3);
+    expect(() => body.querySelector('#second').setAttribute('class', 'ad-slot x')).not.toThrow();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(onHidden).toHaveBeenCalledTimes(2);
+    spy.disconnect();
     observer.disconnect();
   });
 });
