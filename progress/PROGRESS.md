@@ -81,3 +81,8 @@ Status: PASS for all automatable items (see progress/test-results.json). Manual/
 - 33 suites / 649 tests pass; coverage 99.87% lines, all files >=97% statements (gate 80).
 - VAST/VPAID FPs gone (0 in clean corpus, permanent regression cases); network blocks via getMatchedRules covered by unit + integration tests; declarativeNetRequestFeedback in src and rebuilt dist manifest.
 - Overhead benchmark 7 runs p95 31.8-44.3 ms (<50, threshold unchanged). Manual/real-Chrome items remain NOT RUN.
+
+## FIX iteration 2 (Build Agent, 2026-11-03): LinkedIn breakage
+- DONE: DOM ads are hidden (marker attr + stylesheet), never removed (05eda68); class-only matches bounded on large containers, linkedin.com class-match safety net, framework removeChild / observer no-loop / confirmed LinkedIn regression tests (aceb9a2).
+- npm test: 690 pass, block-rate and false-positive numbers identical to before (see REASONING.md). `npm run build` done; dist/manifest.json verified.
+- UNVERIFIED IN FIELD: human to re-test LinkedIn feed scroll (with and without extension) and YouTube.
