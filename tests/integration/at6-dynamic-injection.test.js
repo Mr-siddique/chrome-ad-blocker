@@ -34,7 +34,7 @@ describe.each(['prime-video', 'jio-hotstar'])('AT-6 dynamic injection and AT-11 
       const now = process.hrtime.bigint();
       if (injectedAt.last) removed.forEach(() => latencies.push(Number(now - injectedAt.last) / 1e6));
     });
-    staticAds.forEach((el, i) => results.push({ phase: 'static', kind: KIND_MIX[i], removed: !el.isConnected }));
+    staticAds.forEach((el, i) => results.push({ phase: 'static', kind: KIND_MIX[i], removed: el.hasAttribute("data-sab-hidden") }));
 
     const total = 120;
     for (let i = 0; i < total; i += 1) {
@@ -42,7 +42,7 @@ describe.each(['prime-video', 'jio-hotstar'])('AT-6 dynamic injection and AT-11 
       setTimeout(() => {
         injectedAt.last = process.hrtime.bigint();
         const el = player.injectAd(kind);
-        Promise.resolve().then(() => results.push({ phase: 'dynamic', kind, removed: !el.isConnected }));
+        Promise.resolve().then(() => results.push({ phase: 'dynamic', kind, removed: el.hasAttribute("data-sab-hidden") }));
       }, Math.floor(random() * 60000));
     }
     while (jest.getTimerCount() > 0) {

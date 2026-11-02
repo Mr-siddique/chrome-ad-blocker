@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { getBannerContext } from '../../src/content/banner-ads.js';
 import { PLATFORMS } from '../../src/content/platform-detect.js';
-import { observeAds, removeAdElements } from '../../src/content/player-ads.js';
+import { observeAds, hideAdElements } from '../../src/content/player-ads.js';
 import { MSG } from '../../src/utils/messaging.js';
 import * as storage from '../../src/utils/storage.js';
 import { parseImport } from '../../src/utils/import-export.js';
@@ -194,14 +194,14 @@ describe('edge case: removal must never hit controls, subtitles or content', () 
     wrapper.className = 'ad-container';
     player.root.replaceWith(wrapper);
     wrapper.append(player.root);
-    expect(removeAdElements(document.body, PLATFORMS[platform])).toEqual([]);
+    expect(hideAdElements(document.body, PLATFORMS[platform])).toEqual([]);
     expect(player.controlsPresent()).toBe(true);
     expect(player.video.isConnected).toBe(true);
   });
 
   it('ad-classed controls and subtitles are not removed on general pages either', () => {
     document.body.innerHTML = '<div class="ad-controls"><button>x</button></div><div class="ad-subtitles" aria-live="polite">t</div>';
-    expect(removeAdElements(document.body, getBannerContext())).toEqual([]);
+    expect(hideAdElements(document.body, getBannerContext())).toEqual([]);
   });
 });
 
@@ -248,7 +248,7 @@ describe('edge case: player DOM changes structure or is unknown', () => {
 describe('edge case: ad network domain changes', () => {
   it('unknown domains are not blocked until the bundled list is updated', () => {
     document.body.innerHTML = '<iframe src="https://brand-new-adnetwork.example.net/serve"></iframe>';
-    expect(removeAdElements(document.body, PLATFORMS['prime-video'])).toEqual([]);
+    expect(hideAdElements(document.body, PLATFORMS['prime-video'])).toEqual([]);
   });
 });
 
@@ -282,7 +282,7 @@ describe('edge case: Chrome offline and no network calls of its own', () => {
     navigator.sendBeacon = jest.fn();
     document.body.innerHTML = '<div class="ad-overlay"></div>';
     const observer = await loadModule('content/runner.js').start(prime, document);
-    expect(document.querySelector('.ad-overlay')).toBeNull();
+    expect(document.querySelector('.ad-overlay[data-sab-hidden]')).not.toBeNull();
     await send({ type: MSG.AD_BLOCKED, platform: 'prime-video', items: [{}] });
     expect(global.fetch).not.toHaveBeenCalled();
     expect(xhr).not.toHaveBeenCalled();

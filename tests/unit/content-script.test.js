@@ -40,7 +40,7 @@ describe('content script start', () => {
     const { start } = loadContentScript();
     const observer = await start({ location: { hostname: 'example.com', pathname: '/' } }, document);
     expect(observer).not.toBeNull();
-    expect(document.querySelector('.ad-slot')).toBeNull();
+    expect(document.querySelector('.ad-slot[data-sab-hidden]')).not.toBeNull();
     expect(document.querySelector('article')).not.toBeNull();
     expect(chrome.runtime.sendMessage).toHaveBeenCalledWith(
       expect.objectContaining({ type: 'AD_BLOCKED', platform: 'general' }),
@@ -70,7 +70,7 @@ describe('content script start', () => {
     document.body.innerHTML = '<div class="ad-slot"></div>';
     const { start } = loadContentScript();
     expect(await start({ location: { hostname: 'example.com', pathname: '/' } }, document)).toBeNull();
-    expect(document.querySelector('.ad-slot')).not.toBeNull();
+    expect(document.querySelector('.ad-slot[data-sab-hidden]')).toBeNull();
   });
 
   it('removes ads on a streaming page and reports them to the background', async () => {
@@ -78,7 +78,7 @@ describe('content script start', () => {
     const { start } = loadContentScript();
     const observer = await start({ location: { hostname: 'www.hotstar.com', pathname: '/' } }, document);
     expect(observer).not.toBeNull();
-    expect(document.querySelector('.ad-overlay')).toBeNull();
+    expect(document.querySelector('.ad-overlay[data-sab-hidden]')).not.toBeNull();
     expect(document.querySelector('video')).not.toBeNull();
     expect(chrome.runtime.sendMessage).toHaveBeenCalledWith(
       expect.objectContaining({ type: 'AD_BLOCKED', platform: 'jio-hotstar' }),
@@ -100,7 +100,7 @@ describe('content script start', () => {
     document.body.innerHTML = '<div class="ad-overlay"></div>';
     const { start } = loadContentScript();
     const observer = await start({ location: { hostname: 'www.hotstar.com', pathname: '/' } }, document);
-    expect(document.querySelector('.ad-overlay')).toBeNull();
+    expect(document.querySelector('.ad-overlay[data-sab-hidden]')).not.toBeNull();
     observer.disconnect();
   });
 
@@ -110,7 +110,7 @@ describe('content script start', () => {
     const { start } = loadContentScript();
     const observer = await start({ location: { hostname: 'www.hotstar.com', pathname: '/' } }, document);
     await flushPromises();
-    expect(document.querySelector('.ad-overlay')).toBeNull();
+    expect(document.querySelector('.ad-overlay[data-sab-hidden]')).not.toBeNull();
     observer.disconnect();
   });
 });

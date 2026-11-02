@@ -5,7 +5,7 @@ import {
   findAdElements,
   isProtected,
   observeAds,
-  removeAdElements,
+  hideAdElements,
 } from '../../src/content/player-ads.js';
 
 const context = PLATFORMS['prime-video'];
@@ -63,13 +63,13 @@ describe('isProtected', () => {
   });
 });
 
-describe('findAdElements and removeAdElements', () => {
+describe('findAdElements and hideAdElements', () => {
   it('removes ads and reports reason, domain and tag', () => {
     const body = mount(
       '<video class="content" src="blob:x"></video><div class="subtitles">hi</div>' +
         '<iframe src="https://securepubads.g.doubleclick.net/a"></iframe><div class="ad-overlay"></div>'
     );
-    const removed = removeAdElements(body, context);
+    const removed = hideAdElements(body, context);
     expect(removed).toEqual([
       { reason: 'url', domain: 'securepubads.g.doubleclick.net', tag: 'iframe' },
       { reason: 'class', domain: null, tag: 'div' },
@@ -88,18 +88,18 @@ describe('findAdElements and removeAdElements', () => {
 
   it('uses the platform rule host as the domain for class matches by rule', () => {
     const body = mount('<script src="https://ad-tier-2.prd.primevideo.com/x.js"></script>');
-    expect(removeAdElements(body, context)[0].domain).toBe('ad-tier-2.prd.primevideo.com');
+    expect(hideAdElements(body, context)[0].domain).toBe('ad-tier-2.prd.primevideo.com');
   });
 
   it('leaves unknown DOM untouched and never throws', () => {
     const body = mount('<div class="x7f2 promo-slot">Sponsored</div><section><p>text</p></section>');
-    expect(removeAdElements(body, context)).toEqual([]);
+    expect(hideAdElements(body, context)).toEqual([]);
     expect(body.children).toHaveLength(2);
   });
 
   it('removes only the outer ad when nested ads match', () => {
     const body = mount('<div class="ad-container"><div class="ad-banner"></div></div>');
-    expect(removeAdElements(body, context)).toHaveLength(1);
+    expect(hideAdElements(body, context)).toHaveLength(1);
   });
 });
 
@@ -112,7 +112,7 @@ describe('observeAds', () => {
     body.insertAdjacentHTML('beforeend', '<div class="ad-banner"></div>');
     await Promise.resolve();
     expect(onRemoved).toHaveBeenCalledTimes(2);
-    expect(body.children).toHaveLength(0);
+    expect(body.querySelectorAll('[data-sab-hidden]')).toHaveLength(2);
     observer.disconnect();
   });
 

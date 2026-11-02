@@ -1,5 +1,5 @@
 import { PLATFORMS } from '../../src/content/platform-detect.js';
-import { observeAds, removeAdElements } from '../../src/content/player-ads.js';
+import { observeAds, hideAdElements } from '../../src/content/player-ads.js';
 import { createMockPlayer } from '../harness/mock-player.js';
 
 // Synthetic harness: proves the removal logic leaves the modeled player intact. It does not
@@ -29,7 +29,8 @@ describe.each(['prime-video', 'jio-hotstar'])('AT-4 playback integrity (%s)', (p
     async (kind) => {
       const expectedBefore = 10;
       const ad = await playThroughAd(kind);
-      expect(ad.isConnected).toBe(false);
+      expect(ad.hasAttribute('data-sab-hidden')).toBe(true);
+      expect(ad.isConnected).toBe(true);
       expect(player.video.isConnected).toBe(true);
       expect(player.state.longestBlankMs).toBeLessThanOrEqual(500);
       expect(player.state.longestBlankMs).toBe(0);
@@ -79,7 +80,7 @@ describe.each(['prime-video', 'jio-hotstar'])('AT-4 playback integrity (%s)', (p
   });
 
   it('the real remover never deletes player parts even when run repeatedly', () => {
-    for (let i = 0; i < 5; i += 1) removeAdElements(document.body, PLATFORMS[platform]);
+    for (let i = 0; i < 5; i += 1) hideAdElements(document.body, PLATFORMS[platform]);
     expect(player.controlsPresent()).toBe(true);
     expect(player.video.isConnected).toBe(true);
     expect(player.root.querySelector('.subtitles')).not.toBeNull();

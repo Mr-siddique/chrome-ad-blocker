@@ -65,7 +65,7 @@ describe('content script <-> background <-> storage', () => {
     await chrome.runtime.sendMessage({ type: MSG.SET_BLACKLIST, domain: 'primevideo.com', blacklisted: true });
     document.body.innerHTML = '<div class="ad-overlay"></div>';
     const observer = await loadContentScript().start(prime, document);
-    expect(document.querySelector('.ad-overlay')).toBeNull();
+    expect(document.querySelector('.ad-overlay').hasAttribute('data-sab-hidden')).toBe(true);
     observer.disconnect();
   });
 

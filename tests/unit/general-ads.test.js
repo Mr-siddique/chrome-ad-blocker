@@ -1,5 +1,5 @@
 import { getBannerContext } from '../../src/content/banner-ads.js';
-import { findAdElements, removeAdElements } from '../../src/content/player-ads.js';
+import { findAdElements, hideAdElements } from '../../src/content/player-ads.js';
 import { GENERAL_FILTER, GENERAL_RULE_SET } from '../../src/filters/general-ads.js';
 import { matchElement, shouldBlockUrl } from '../../src/utils/filters.js';
 import { validatePattern } from '../../src/utils/patterns.js';
@@ -59,13 +59,13 @@ describe('size detection (layout stubbed)', () => {
   it.each([[300, 250], [728, 90], [970, 90], [301, 249]])('removes a third-party %ix%i iframe', (w, h) => {
     const body = mount('<iframe src="https://partner.example.org/f"></iframe>');
     stubLayout(body.firstChild, w, h);
-    expect(removeAdElements(body, context)).toHaveLength(1);
+    expect(hideAdElements(body, context)).toHaveLength(1);
   });
 
   it.each([[640, 360], [300, 600], [320, 50]])('keeps a %ix%i iframe', (w, h) => {
     const body = mount('<iframe src="https://partner.example.org/f"></iframe>');
     stubLayout(body.firstChild, w, h);
-    expect(removeAdElements(body, context)).toEqual([]);
+    expect(hideAdElements(body, context)).toEqual([]);
   });
 
   it('only applies sizes to iframe and ins elements', () => {
@@ -77,7 +77,7 @@ describe('size detection (layout stubbed)', () => {
   it('removes ins by size and class', () => {
     const body = mount('<ins class="adsbygoogle"></ins><ins></ins>');
     stubLayout(body.children[1], 728, 90);
-    expect(removeAdElements(body, context)).toHaveLength(2);
+    expect(hideAdElements(body, context)).toHaveLength(2);
   });
 });
 
@@ -87,6 +87,6 @@ describe('protection on general pages', () => {
       '<div class="ad-container"><video src="blob:x"></video></div>' +
         '<div class="advertisement-controls"></div><div class="ad-subtitles"></div><p class="ad-free-badge">x</p>'
     );
-    expect(removeAdElements(body, context)).toEqual([]);
+    expect(hideAdElements(body, context)).toEqual([]);
   });
 });

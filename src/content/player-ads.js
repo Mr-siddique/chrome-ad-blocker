@@ -61,10 +61,57 @@ function categoryDisabled(el, context) {
   return Boolean(category && context.categories && context.categories[category] === false);
 }
 
+// Marker + one stylesheet rule hide an ad without touching the DOM tree: frameworks (React etc.)
+// keep references to their nodes and throw NotFoundError if an extension deletes or moves them.
+export const HIDDEN_ATTR = 'data-sab-hidden';
+const HIDE_CSS = `[${HIDDEN_ATTR}]{display:none!important}`;
+
+// adoptedStyleSheets is immune to page CSP style-src; a <style> element is the fallback.
+export function ensureHideStyle(doc) {
+  if (doc.__sabHideStyle) return;
+  doc.__sabHideStyle = true;
+  try {
+    if (typeof CSSStyleSheet === 'function' && 'adoptedStyleSheets' in doc) {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(HIDE_CSS);
+      doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, sheet];
+      return;
+    }
+  } catch (error) {
+    // fall through to the <style> fallback
+  }
+  const style = doc.createElement('style');
+  style.setAttribute('data-sab-style', '1');
+  style.textContent = HIDE_CSS;
+  (doc.head || doc.documentElement).appendChild(style);
+}
+
+// Bounds for a bare class-pattern hit on a general page: bigger than an ad unit means it is
+// probably page layout (a feed, an app shell) that merely has an "ad-" token in its class.
+const MAX_CLASS_ONLY_DESCENDANTS = 30;
+const MAX_CLASS_ONLY_FOCUSABLE = 3;
+const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex], [contenteditable="true"]';
+
+function isLargeContainer(el) {
+  if (el.querySelectorAll('*').length > MAX_CLASS_ONLY_DESCENDANTS) return true;
+  if (el.querySelectorAll(FOCUSABLE).length > MAX_CLASS_ONLY_FOCUSABLE) return true;
+  const win = el.ownerDocument.defaultView;
+  const viewport = win ? win.innerWidth : 0;
+  const rect = el.getBoundingClientRect();
+  return Boolean(viewport && rect.width > viewport * 0.5 && rect.height > 300);
+}
+
+function classOnlyBlocked(el, hit, context) {
+  if (hit.reason !== 'class') return false;
+  if (context.classMatchDisabled) return true;
+  return context.filter.id === 'general' && isLargeContainer(el);
+}
+
 function inspect(el, context) {
   if (!el.isConnected || categoryDisabled(el, context)) return null;
+  if (el.closest(`[${HIDDEN_ATTR}]`)) return null;
   const hit = classify(el, context);
-  if (!hit || isProtected(el, context)) return null;
+  if (!hit || classOnlyBlocked(el, hit, context) || isProtected(el, context)) return null;
   return { el, reason: hit.reason, domain: domainOf(el, hit) };
 }
 
@@ -75,11 +122,12 @@ export function findAdElements(root, context) {
   return nodes.map((el) => inspect(el, context)).filter(Boolean);
 }
 
-export function removeAdElements(root, context) {
+export function hideAdElements(root, context) {
   const removed = [];
   for (const found of findAdElements(root, context)) {
-    if (!found.el.isConnected) continue;
-    found.el.remove();
+    if (!found.el.isConnected || found.el.closest(`[${HIDDEN_ATTR}]`)) continue;
+    ensureHideStyle(found.el.ownerDocument);
+    found.el.setAttribute(HIDDEN_ATTR, '1');
     removed.push({ reason: found.reason, domain: found.domain, tag: found.el.tagName.toLowerCase() });
   }
   return removed;
@@ -89,7 +137,7 @@ export function observeAds(root, context, onRemoved) {
   const handle = (target) => {
     // An unexpected DOM must never throw into the page or the extension error console.
     try {
-      const removed = removeAdElements(target, context);
+      const removed = hideAdElements(target, context);
       if (removed.length) onRemoved(removed);
     } catch (error) {
       return;
