@@ -63,6 +63,8 @@ export const JIO_HOTSTAR_FILTER = {
   // Unverified against the live player.
   classPatterns: [/^ad-(overlay|banner|break|video|slot|container|countdown|indicator|label)(-|$)/],
   adSelectors: ['[data-testid="ad-overlay"]', '[data-ad-type]', ...BILLBOARD_SELECTORS],
+  // Any <video> in the billboard slot is ad media even though the video itself is unclassified.
+  adContentSelectors: ['[data-testid="video-bb-container"]', '#bb-video-ad'],
 };
 
 export const JIO_HOTSTAR_RULE_SET = buildRuleSet(RULES, {

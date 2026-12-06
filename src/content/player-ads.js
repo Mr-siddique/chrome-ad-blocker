@@ -39,13 +39,20 @@ export function classify(el, context) {
   return matchElement(describeElement(el), ruleSet);
 }
 
+// A video inside a filter's ad-content container (such as a billboard slot) is ad media, not content.
+function isAdContent(el, context) {
+  const selector = ((context.filter && context.filter.adContentSelectors) || []).join(',');
+  return Boolean(selector && el.closest(selector));
+}
+
 // A content <video> is protected; a video that is itself identified as an ad is not.
 export function isProtected(el, context) {
   const root = el.ownerDocument.documentElement;
   if (el === root || el === el.ownerDocument.body) return true;
-  if (el.matches('video')) return !classify(el, context);
+  if (el.matches('video')) return !classify(el, context) && !isAdContent(el, context);
   if (el.matches(PROTECTED_SELF)) return true;
-  return Array.from(el.querySelectorAll(PROTECTED_INNER)).some((inner) => !classify(inner, context));
+  return Array.from(el.querySelectorAll(PROTECTED_INNER))
+    .some((inner) => !classify(inner, context) && !isAdContent(inner, context));
 }
 
 function domainOf(el, hit) {

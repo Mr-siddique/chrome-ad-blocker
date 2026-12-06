@@ -100,6 +100,23 @@ describe('Jio Hotstar filter list', () => {
       expect(found).toContain(document.querySelector('#bb-video-ad'));
     });
 
+    it('hides the billboard wrapper and ad media when the ad video sits in the slot', () => {
+      document.body.innerHTML = billboardFixture.replace(
+        '<div id="bb-video-ad" aria-hidden="false"></div>',
+        '<div id="bb-video-ad" aria-hidden="false"><video src="blob:ad-video"></video></div>'
+      );
+      const found = findAdElements(document.body, context).map((entry) => entry.el);
+      expect(found).toContain(document.querySelector('[data-corpus-ad]'));
+      expect(found).toContain(document.querySelector('[data-testid="ad-media"]'));
+      expect(found).toContain(document.querySelector('[data-testid="ad-details"]'));
+    });
+
+    it('still protects a content video that is not in the billboard slot', () => {
+      document.body.innerHTML = '<div data-testid="ad-media"><video src="blob:content"></video></div>';
+      const found = findAdElements(document.body, context).map((entry) => entry.el);
+      expect(found).not.toContain(document.querySelector('[data-testid="ad-media"]'));
+    });
+
     it('matches nothing in the existing clean Jio Hotstar fixtures', () => {
       for (const name of cleanFixtures) {
         document.body.innerHTML = fs.readFileSync(path.join(cleanDir, name), 'utf8');
