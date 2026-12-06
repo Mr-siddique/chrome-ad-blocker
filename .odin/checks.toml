@@ -1,0 +1,8 @@
+# Same steps as .github/workflows/ci.yml.
+install = "npm ci --no-audit --no-fund"
+
+[checks]
+lint = "npm run lint"
+tests = "npm test"
+benchmark = "npm run benchmark"
+build = "npm run build"
