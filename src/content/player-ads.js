@@ -39,13 +39,20 @@ export function classify(el, context) {
   return matchElement(describeElement(el), ruleSet);
 }
 
+// A video inside a filter's ad-content container (such as a billboard slot) is ad media, not content.
+function isAdContent(el, context) {
+  const selector = ((context.filter && context.filter.adContentSelectors) || []).join(',');
+  return Boolean(selector && el.closest(selector));
+}
+
 // A content <video> is protected; a video that is itself identified as an ad is not.
 export function isProtected(el, context) {
   const root = el.ownerDocument.documentElement;
   if (el === root || el === el.ownerDocument.body) return true;
-  if (el.matches('video')) return !classify(el, context);
+  if (el.matches('video')) return !classify(el, context) && !isAdContent(el, context);
   if (el.matches(PROTECTED_SELF)) return true;
-  return Array.from(el.querySelectorAll(PROTECTED_INNER)).some((inner) => !classify(inner, context));
+  return Array.from(el.querySelectorAll(PROTECTED_INNER))
+    .some((inner) => !classify(inner, context) && !isAdContent(inner, context));
 }
 
 function domainOf(el, hit) {
@@ -115,10 +122,21 @@ function inspect(el, context) {
   return { el, reason: hit.reason, domain: domainOf(el, hit) };
 }
 
+// A filter's own selectors must be queried too, or a container that is not a generic ad
+// candidate (such as a :has() wrapper) would never be checked.
+const candidateSelectors = new WeakMap();
+
+function candidateSelectorFor(filter) {
+  if (!filter || !filter.adSelectors.length) return CANDIDATES;
+  if (!candidateSelectors.has(filter)) candidateSelectors.set(filter, `${CANDIDATES}, ${adSelectorFor(filter)}`);
+  return candidateSelectors.get(filter);
+}
+
 export function findAdElements(root, context) {
   const nodes = [];
-  if (root.matches && root.matches(CANDIDATES)) nodes.push(root);
-  if (root.querySelectorAll) nodes.push(...root.querySelectorAll(CANDIDATES));
+  const selector = candidateSelectorFor(context.filter);
+  if (root.matches && root.matches(selector)) nodes.push(root);
+  if (root.querySelectorAll) nodes.push(...root.querySelectorAll(selector));
   return nodes.map((el) => inspect(el, context)).filter(Boolean);
 }
 

@@ -15,6 +15,7 @@ describe('ruleToUrlFilters', () => {
     [{ host: 'ads.jiohotstar.com' }, ['||ads.jiohotstar.com^']],
     [{ host: 'aiv-cdn.amazon.com', path: '/ads' }, ['||aiv-cdn.amazon.com/ads^']],
     [{ host: 'cdn-*.hotstar.com', path: '/ads' }, ['||cdn-*.hotstar.com/ads^']],
+    [{ host: 'service.hotstar.com', path: '/shifu/' }, ['||service.hotstar.com/shifu/']],
   ])('%j -> %j', (rule, expected) => {
     expect(ruleToUrlFilters(rule)).toEqual(expected);
   });

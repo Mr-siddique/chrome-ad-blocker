@@ -26,7 +26,11 @@ export function ruleToUrlFilters(rule) {
   const hosts = wildcardTld
     ? TLD_EXPANSION.map((tld) => `${rule.host.slice(0, -1)}${tld}`)
     : [rule.host];
-  return hosts.map((host) => (rule.path ? `||${host}${rule.path}^` : `||${host}^`));
+  // A path ending in "/" is a directory prefix; a "^" after it would need a separator there.
+  return hosts.map((host) => {
+    if (!rule.path) return `||${host}^`;
+    return rule.path.endsWith('/') ? `||${host}${rule.path}` : `||${host}${rule.path}^`;
+  });
 }
 
 function makeRule(id, urlFilter, priority, type, resourceTypes) {

@@ -2002,12 +2002,12 @@
   },
   {
     "id": 88,
-    "priority": 1,
+    "priority": 3,
     "action": {
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vast^",
+      "urlFilter": "||shifu.hotstarext.com^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2025,12 +2025,12 @@
   },
   {
     "id": 89,
-    "priority": 1,
+    "priority": 3,
     "action": {
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vast.",
+      "urlFilter": "||service.hotstar.com/shifu/",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2053,7 +2053,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vast_",
+      "urlFilter": "/vast^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2076,7 +2076,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vast-",
+      "urlFilter": "/vast.",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2099,7 +2099,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vast1",
+      "urlFilter": "/vast_",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2122,7 +2122,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vast2",
+      "urlFilter": "/vast-",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2145,7 +2145,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vast3",
+      "urlFilter": "/vast1",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2168,7 +2168,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vast4",
+      "urlFilter": "/vast2",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2191,7 +2191,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vmap^",
+      "urlFilter": "/vast3",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2214,7 +2214,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vmap.",
+      "urlFilter": "/vast4",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2237,7 +2237,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vmap_",
+      "urlFilter": "/vmap^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2260,7 +2260,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vmap-",
+      "urlFilter": "/vmap.",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2283,7 +2283,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vmap1",
+      "urlFilter": "/vmap_",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2306,7 +2306,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vmap2",
+      "urlFilter": "/vmap-",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2329,7 +2329,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vmap3",
+      "urlFilter": "/vmap1",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2352,7 +2352,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "/vmap4",
+      "urlFilter": "/vmap2",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2375,7 +2375,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "?output=vast",
+      "urlFilter": "/vmap3",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2398,7 +2398,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "&output=vast",
+      "urlFilter": "/vmap4",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2421,7 +2421,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "?output=xml_vast",
+      "urlFilter": "?output=vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2444,7 +2444,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "&output=xml_vast",
+      "urlFilter": "&output=vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2467,7 +2467,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "?output=vmap",
+      "urlFilter": "?output=xml_vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2490,7 +2490,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "&output=vmap",
+      "urlFilter": "&output=xml_vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2513,7 +2513,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "?output=xml_vmap",
+      "urlFilter": "?output=vmap",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2536,7 +2536,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "&output=xml_vmap",
+      "urlFilter": "&output=vmap",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2559,7 +2559,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "?vast=",
+      "urlFilter": "?output=xml_vmap",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2582,7 +2582,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "&vast=",
+      "urlFilter": "&output=xml_vmap",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2605,7 +2605,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "?vastversion=",
+      "urlFilter": "?vast=",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2628,7 +2628,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "&vastversion=",
+      "urlFilter": "&vast=",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2651,7 +2651,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "?ad_type=vast",
+      "urlFilter": "?vastversion=",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2674,7 +2674,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "&ad_type=vast",
+      "urlFilter": "&vastversion=",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2697,7 +2697,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "?adtype=vast",
+      "urlFilter": "?ad_type=vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2720,7 +2720,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "&adtype=vast",
+      "urlFilter": "&ad_type=vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2743,7 +2743,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "vpaid",
+      "urlFilter": "?adtype=vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2761,12 +2761,12 @@
   },
   {
     "id": 121,
-    "priority": 2,
+    "priority": 1,
     "action": {
-      "type": "allow"
+      "type": "block"
     },
     "condition": {
-      "urlFilter": ".mpd^",
+      "urlFilter": "&adtype=vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2784,12 +2784,12 @@
   },
   {
     "id": 122,
-    "priority": 2,
+    "priority": 1,
     "action": {
-      "type": "allow"
+      "type": "block"
     },
     "condition": {
-      "urlFilter": ".m3u8^",
+      "urlFilter": "vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2812,7 +2812,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": ".ism^",
+      "urlFilter": ".mpd^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2835,7 +2835,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": ".m4s^",
+      "urlFilter": ".m3u8^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2858,7 +2858,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/|",
+      "urlFilter": ".ism^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2881,7 +2881,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/overview",
+      "urlFilter": ".m4s^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2904,7 +2904,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/overview/vast",
+      "urlFilter": "/vast/|",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2927,7 +2927,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/overview-vast",
+      "urlFilter": "/vast/overview",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2950,7 +2950,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/guidelines",
+      "urlFilter": "/overview/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2973,7 +2973,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guidelines/vast",
+      "urlFilter": "/overview-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -2996,7 +2996,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guidelines-vast",
+      "urlFilter": "/vast/guidelines",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3019,7 +3019,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/guideline",
+      "urlFilter": "/guidelines/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3042,7 +3042,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guideline/vast",
+      "urlFilter": "/guidelines-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3065,7 +3065,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guideline-vast",
+      "urlFilter": "/vast/guideline",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3088,7 +3088,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/docs",
+      "urlFilter": "/guideline/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3111,7 +3111,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/docs/vast",
+      "urlFilter": "/guideline-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3134,7 +3134,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/docs-vast",
+      "urlFilter": "/vast/docs",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3157,7 +3157,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/documentation",
+      "urlFilter": "/docs/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3180,7 +3180,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/documentation/vast",
+      "urlFilter": "/docs-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3203,7 +3203,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/documentation-vast",
+      "urlFilter": "/vast/documentation",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3226,7 +3226,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/spec",
+      "urlFilter": "/documentation/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3249,7 +3249,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/spec/vast",
+      "urlFilter": "/documentation-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3272,7 +3272,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/spec-vast",
+      "urlFilter": "/vast/spec",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3295,7 +3295,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/specification",
+      "urlFilter": "/spec/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3318,7 +3318,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/specification/vast",
+      "urlFilter": "/spec-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3341,7 +3341,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/specification-vast",
+      "urlFilter": "/vast/specification",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3364,7 +3364,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/faq",
+      "urlFilter": "/specification/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3387,7 +3387,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/faq/vast",
+      "urlFilter": "/specification-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3410,7 +3410,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/faq-vast",
+      "urlFilter": "/vast/faq",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3433,7 +3433,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/about",
+      "urlFilter": "/faq/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3456,7 +3456,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/about/vast",
+      "urlFilter": "/faq-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3479,7 +3479,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/about-vast",
+      "urlFilter": "/vast/about",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3502,7 +3502,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/intro",
+      "urlFilter": "/about/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3525,7 +3525,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/intro/vast",
+      "urlFilter": "/about-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3548,7 +3548,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/intro-vast",
+      "urlFilter": "/vast/intro",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3571,7 +3571,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/introduction",
+      "urlFilter": "/intro/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3594,7 +3594,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/introduction/vast",
+      "urlFilter": "/intro-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3617,7 +3617,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/introduction-vast",
+      "urlFilter": "/vast/introduction",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3640,7 +3640,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/tutorial",
+      "urlFilter": "/introduction/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3663,7 +3663,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/tutorial/vast",
+      "urlFilter": "/introduction-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3686,7 +3686,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/tutorial-vast",
+      "urlFilter": "/vast/tutorial",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3709,7 +3709,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/guide",
+      "urlFilter": "/tutorial/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3732,7 +3732,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guide/vast",
+      "urlFilter": "/tutorial-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3755,7 +3755,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guide-vast",
+      "urlFilter": "/vast/guide",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3778,7 +3778,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vast/what-is",
+      "urlFilter": "/guide/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3801,7 +3801,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/what-is/vast",
+      "urlFilter": "/guide-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3824,7 +3824,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/what-is-vast",
+      "urlFilter": "/vast/what-is",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3847,7 +3847,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/|",
+      "urlFilter": "/what-is/vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3870,7 +3870,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/overview",
+      "urlFilter": "/what-is-vast",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3893,7 +3893,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/overview/vpaid",
+      "urlFilter": "/vpaid/|",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3916,7 +3916,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/overview-vpaid",
+      "urlFilter": "/vpaid/overview",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3939,7 +3939,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/guidelines",
+      "urlFilter": "/overview/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3962,7 +3962,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guidelines/vpaid",
+      "urlFilter": "/overview-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -3985,7 +3985,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guidelines-vpaid",
+      "urlFilter": "/vpaid/guidelines",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4008,7 +4008,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/guideline",
+      "urlFilter": "/guidelines/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4031,7 +4031,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guideline/vpaid",
+      "urlFilter": "/guidelines-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4054,7 +4054,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guideline-vpaid",
+      "urlFilter": "/vpaid/guideline",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4077,7 +4077,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/docs",
+      "urlFilter": "/guideline/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4100,7 +4100,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/docs/vpaid",
+      "urlFilter": "/guideline-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4123,7 +4123,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/docs-vpaid",
+      "urlFilter": "/vpaid/docs",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4146,7 +4146,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/documentation",
+      "urlFilter": "/docs/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4169,7 +4169,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/documentation/vpaid",
+      "urlFilter": "/docs-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4192,7 +4192,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/documentation-vpaid",
+      "urlFilter": "/vpaid/documentation",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4215,7 +4215,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/spec",
+      "urlFilter": "/documentation/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4238,7 +4238,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/spec/vpaid",
+      "urlFilter": "/documentation-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4261,7 +4261,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/spec-vpaid",
+      "urlFilter": "/vpaid/spec",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4284,7 +4284,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/specification",
+      "urlFilter": "/spec/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4307,7 +4307,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/specification/vpaid",
+      "urlFilter": "/spec-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4330,7 +4330,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/specification-vpaid",
+      "urlFilter": "/vpaid/specification",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4353,7 +4353,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/faq",
+      "urlFilter": "/specification/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4376,7 +4376,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/faq/vpaid",
+      "urlFilter": "/specification-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4399,7 +4399,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/faq-vpaid",
+      "urlFilter": "/vpaid/faq",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4422,7 +4422,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/about",
+      "urlFilter": "/faq/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4445,7 +4445,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/about/vpaid",
+      "urlFilter": "/faq-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4468,7 +4468,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/about-vpaid",
+      "urlFilter": "/vpaid/about",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4491,7 +4491,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/intro",
+      "urlFilter": "/about/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4514,7 +4514,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/intro/vpaid",
+      "urlFilter": "/about-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4537,7 +4537,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/intro-vpaid",
+      "urlFilter": "/vpaid/intro",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4560,7 +4560,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/introduction",
+      "urlFilter": "/intro/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4583,7 +4583,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/introduction/vpaid",
+      "urlFilter": "/intro-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4606,7 +4606,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/introduction-vpaid",
+      "urlFilter": "/vpaid/introduction",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4629,7 +4629,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/tutorial",
+      "urlFilter": "/introduction/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4652,7 +4652,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/tutorial/vpaid",
+      "urlFilter": "/introduction-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4675,7 +4675,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/tutorial-vpaid",
+      "urlFilter": "/vpaid/tutorial",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4698,7 +4698,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/guide",
+      "urlFilter": "/tutorial/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4721,7 +4721,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guide/vpaid",
+      "urlFilter": "/tutorial-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4744,7 +4744,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/guide-vpaid",
+      "urlFilter": "/vpaid/guide",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4767,7 +4767,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/vpaid/what-is",
+      "urlFilter": "/guide/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4790,7 +4790,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/what-is/vpaid",
+      "urlFilter": "/guide-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4813,7 +4813,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/what-is-vpaid",
+      "urlFilter": "/vpaid/what-is",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4831,12 +4831,12 @@
   },
   {
     "id": 211,
-    "priority": 4,
+    "priority": 2,
     "action": {
       "type": "allow"
     },
     "condition": {
-      "urlFilter": ".vtt^",
+      "urlFilter": "/what-is/vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4854,12 +4854,12 @@
   },
   {
     "id": 212,
-    "priority": 4,
+    "priority": 2,
     "action": {
       "type": "allow"
     },
     "condition": {
-      "urlFilter": ".srt^",
+      "urlFilter": "/what-is-vpaid",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4882,7 +4882,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": ".ttml^",
+      "urlFilter": ".vtt^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4905,7 +4905,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": ".dfxp^",
+      "urlFilter": ".srt^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4928,7 +4928,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/subtitles/",
+      "urlFilter": ".ttml^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4951,7 +4951,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/subtitle/",
+      "urlFilter": ".dfxp^",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4974,7 +4974,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/captions/",
+      "urlFilter": "/subtitles/",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -4997,7 +4997,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "/caption/",
+      "urlFilter": "/subtitle/",
       "resourceTypes": [
         "sub_frame",
         "stylesheet",
@@ -5015,6 +5015,52 @@
   },
   {
     "id": 219,
+    "priority": 4,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "/captions/",
+      "resourceTypes": [
+        "sub_frame",
+        "stylesheet",
+        "script",
+        "image",
+        "font",
+        "object",
+        "xmlhttprequest",
+        "ping",
+        "media",
+        "websocket",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 220,
+    "priority": 4,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "/caption/",
+      "resourceTypes": [
+        "sub_frame",
+        "stylesheet",
+        "script",
+        "image",
+        "font",
+        "object",
+        "xmlhttprequest",
+        "ping",
+        "media",
+        "websocket",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 221,
     "priority": 4,
     "action": {
       "type": "allow"
