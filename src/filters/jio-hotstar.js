@@ -18,8 +18,19 @@ const VENDOR_HOSTS = [
   'stickyadstv.com', 'adform.net', 'mathtag.com', 'indexww.com',
 ];
 
+// Seen on the live home-page billboard (December 2026); the only rules marked confirmed.
+const OBSERVED_RULES = [
+  ['observed', 'shifu.hotstarext.com', ''],
+  ['observed', 'service.hotstar.com', '/shifu/'],
+];
+
 function makeRule(index, host, path, confidence) {
-  const rule = { id: `jh-${String(index + 1).padStart(3, '0')}`, host, confidence, confirmed: false };
+  const rule = {
+    id: `jh-${String(index + 1).padStart(3, '0')}`,
+    host,
+    confidence,
+    confirmed: confidence === 'observed',
+  };
   if (path) rule.path = path;
   return rule;
 }
@@ -27,7 +38,18 @@ function makeRule(index, host, path, confidence) {
 const RULES = [
   ...SPEC_ENDPOINTS.map(([host, path]) => ['spec', host, path]),
   ...VENDOR_HOSTS.map((host) => ['vendor-known', host, '']),
+  ...OBSERVED_RULES,
 ].map(([confidence, host, path], index) => makeRule(index, host, path, confidence));
+
+// Stable attributes and ids only: the _xxxx class names are per-deploy build hashes. The
+// container is the parent of the ad media and details blocks; hiding it leaves no empty gap.
+export const BILLBOARD_SELECTORS = [
+  '[data-testid="ad-media"]',
+  '[data-testid="ad-details"]',
+  '[data-testid="video-bb-container"]',
+  '#bb-video-ad',
+  ':has(> [data-testid="ad-media"], > [data-testid="ad-details"])',
+];
 
 export const JIO_HOTSTAR_FILTER = {
   id: 'jio-hotstar',
@@ -40,7 +62,7 @@ export const JIO_HOTSTAR_FILTER = {
   rules: RULES,
   // Unverified against the live player.
   classPatterns: [/^ad-(overlay|banner|break|video|slot|container|countdown|indicator|label)(-|$)/],
-  adSelectors: ['[data-testid="ad-overlay"]', '[data-ad-type]'],
+  adSelectors: ['[data-testid="ad-overlay"]', '[data-ad-type]', ...BILLBOARD_SELECTORS],
 };
 
 export const JIO_HOTSTAR_RULE_SET = buildRuleSet(RULES, {

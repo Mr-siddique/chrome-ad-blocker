@@ -115,10 +115,21 @@ function inspect(el, context) {
   return { el, reason: hit.reason, domain: domainOf(el, hit) };
 }
 
+// A filter's own selectors must be queried too, or a container that is not a generic ad
+// candidate (such as a :has() wrapper) would never be checked.
+const candidateSelectors = new WeakMap();
+
+function candidateSelectorFor(filter) {
+  if (!filter || !filter.adSelectors.length) return CANDIDATES;
+  if (!candidateSelectors.has(filter)) candidateSelectors.set(filter, `${CANDIDATES}, ${adSelectorFor(filter)}`);
+  return candidateSelectors.get(filter);
+}
+
 export function findAdElements(root, context) {
   const nodes = [];
-  if (root.matches && root.matches(CANDIDATES)) nodes.push(root);
-  if (root.querySelectorAll) nodes.push(...root.querySelectorAll(CANDIDATES));
+  const selector = candidateSelectorFor(context.filter);
+  if (root.matches && root.matches(selector)) nodes.push(root);
+  if (root.querySelectorAll) nodes.push(...root.querySelectorAll(selector));
   return nodes.map((el) => inspect(el, context)).filter(Boolean);
 }
 

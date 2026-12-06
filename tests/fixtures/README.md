@@ -8,7 +8,8 @@ All corpora are committed so block-rate results are reproducible.
   and have NOT been validated against live Prime Video / Jio Hotstar traffic captures.
   A pass on an unconfirmed corpus is not evidence of a real-world block rate.
 - Per-item `confidence`: `spec` (named in SPEC.md), `vendor-known` (a real ad-tech domain, but its
-  use on the platform is unverified), `synthetic` (author-built test shape).
+  use on the platform is unverified), `observed` (seen on the live site; the only confirmed rules),
+  `synthetic` (author-built test shape).
 - Items flagged `stitched: true` model server-side stitched ads that cannot be separated at request
   level. They count in the denominator and are expected to be unblocked by URL rules.
 

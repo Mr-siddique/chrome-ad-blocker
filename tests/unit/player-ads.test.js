@@ -18,6 +18,16 @@ function mount(html) {
   return document.body;
 }
 
+describe('findAdElements with filter selectors', () => {
+  it('finds a filter selector target that is not a generic ad candidate', () => {
+    const body = mount('<section><div class="wrap"><p>Caption text</p></div><div id="billboard-box"><span>x</span></div></section>');
+    const filter = { id: 'test', adSelectors: [':has(> #billboard-box)'], classPatterns: [] };
+    const ruleSet = { exact: new Map(), wildcards: [], classPatterns: [], sizes: [] };
+    const found = findAdElements(body, { filter, ruleSet }).map((entry) => entry.el.tagName);
+    expect(found).toEqual(['SECTION']);
+  });
+});
+
 describe('classify and describeElement', () => {
   it('describes an element', () => {
     const body = mount('<iframe class="a b" id="x" src="https://e.com/" width="300" height="250"></iframe>');
